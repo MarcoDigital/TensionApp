@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Applied Tension Trainer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Applied Tension Technique</p>
+          <h1>Train muscle tension cycles with clear timing and repeatable reps.</h1>
+          <p class="hero-text">
+            Use this session to practice tensing your large muscle groups for a
+            short burst, then releasing before the next rep. Built for desktop
+            and phone screens.
+          </p>
+        </div>
+
+        <section class="session-card controls-card" aria-labelledby="session-setup-title">
+          <div class="card-heading">
+            <p class="section-label">Session Setup</p>
+            <h2 id="session-setup-title">Customize your practice</h2>
+          </div>
+
+          <div class="control-grid">
+            <label class="control">
+              <span>Tension time</span>
+              <div class="input-wrap">
+                <input id="tensionSeconds" type="number" min="5" max="30" step="1" value="15" />
+                <span>sec</span>
+              </div>
+            </label>
+
+            <label class="control">
+              <span>Release time</span>
+              <div class="input-wrap">
+                <input id="releaseSeconds" type="number" min="5" max="30" step="1" value="20" />
+                <span>sec</span>
+              </div>
+            </label>
+
+            <label class="control">
+              <span>Reps per round</span>
+              <div class="input-wrap">
+                <input id="repsPerRound" type="number" min="2" max="10" step="1" value="5" />
+                <span>reps</span>
+              </div>
+            </label>
+
+            <label class="control">
+              <span>Rounds</span>
+              <div class="input-wrap">
+                <input id="roundsTotal" type="number" min="1" max="6" step="1" value="3" />
+                <span>sets</span>
+              </div>
+            </label>
+
+            <label class="control wide-control">
+              <span>Rest between rounds</span>
+              <div class="input-wrap">
+                <input id="restSeconds" type="number" min="10" max="90" step="5" value="30" />
+                <span>sec</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="button-row">
+            <button id="startButton" class="primary-button">Start Session</button>
+            <button id="resetButton" class="ghost-button">Reset</button>
+          </div>
+        </section>
+      </header>
+
+      <main class="main-grid">
+        <section id="activeSessionCard" class="session-card active-card" aria-labelledby="active-session-title">
+          <div class="card-heading">
+            <p class="section-label">Live Guide</p>
+            <h2 id="active-session-title">Current step</h2>
+          </div>
+
+          <div class="status-strip">
+            <div>
+              <span class="status-label">Round</span>
+              <strong id="roundStatus">0 / 0</strong>
+            </div>
+            <div>
+              <span class="status-label">Rep</span>
+              <strong id="repStatus">0 / 0</strong>
+            </div>
+            <div>
+              <span class="status-label">Phase</span>
+              <strong id="phaseStatus">Ready</strong>
+            </div>
+          </div>
+
+          <div class="timer-panel" aria-live="polite">
+            <div class="ring-wrap">
+              <svg class="progress-ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+                <circle id="progressCircle" class="ring-progress" cx="60" cy="60" r="52"></circle>
+              </svg>
+              <div class="timer-copy">
+                <p class="timer-label">Time left</p>
+                <strong id="timerDisplay">00:00</strong>
+              </div>
+            </div>
+
+            <div class="instruction-block">
+              <p id="instructionLead" class="instruction-lead">Press start when you are ready.</p>
+              <p id="instructionText" class="instruction-text">
+                Sit or stand safely. Tense your arms, chest, core, glutes, and legs together, then fully release.
+              </p>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button id="pauseButton" class="secondary-button" disabled>Pause</button>
+            <button id="skipButton" class="ghost-button" disabled>Skip Step</button>
+          </div>
+        </section>
+
+        <section class="session-card info-card" aria-labelledby="how-to-title">
+          <div class="card-heading">
+            <p class="section-label">Technique</p>
+            <h2 id="how-to-title">What to do</h2>
+          </div>
+
+          <div class="info-list">
+            <article>
+              <h3>1. Build pressure</h3>
+              <p>
+                Cross your legs if seated or plant both feet firmly if standing. Contract your legs, glutes, core, arms,
+                and chest together until you feel strong overall body tension.
+              </p>
+            </article>
+
+            <article>
+              <h3>2. Keep breathing</h3>
+              <p>
+                Do not hold your breath. Use steady breaths while keeping tension. The goal is muscle contraction,
+                not straining or bearing down.
+              </p>
+            </article>
+
+            <article>
+              <h3>3. Release fully</h3>
+              <p>
+                Let the muscles soften during the release phase. The contrast between tension and release is what trains
+                the pattern.
+              </p>
+            </article>
+
+            <article>
+              <h3>4. Stop if needed</h3>
+              <p>
+                If you feel pain, dizziness, or discomfort beyond normal effort, stop the session and return only when safe.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
